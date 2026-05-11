@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Oxygenate Bamboo Initiative — Corporate Dynamism</title>
+<meta name="description" content="The Oxygenate Bamboo Initiative — a landmark climate programme led by Dr. Arshi Ayub Mohamed, operated by Oxygenate Environmental Consultants (UAE), and supported by Corporate Dynamism." />
+
+
+<!-- Favicons -->
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-180.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
+<link rel="icon" type="image/png" sizes="512x512" href="assets/favicon-512.png" />
+<link rel="shortcut icon" href="assets/favicon.ico" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Source+Serif+4:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --ink: #0a0a09;
+    --ink-soft: #131311;
+    --silver: #8b897d;
+    --silver-bright: #b5b3a6;
+    --silver-dim: #9a978a;
+    --bone: #e6e3da;
+    --bone-soft: #c8c5bb;
+    --line: rgba(139, 137, 125, 0.16);
+    --line-strong: rgba(139, 137, 125, 0.32);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--ink); color: var(--bone);
+    font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 400; font-size: 15px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  body::before {
+    content: ''; position: fixed; inset: 0; pointer-events: none;
+    z-index: 200; opacity: 0.04; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .eyebrow { font-size: 10px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--silver); }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    padding: 16px 36px; display: flex; justify-content: space-between; align-items: center;
+    backdrop-filter: blur(14px); background: rgba(10, 10, 9, 0.78);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-mark { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--bone); }
+  .nav-mark img { width: 28px; height: 28px; opacity: 1; }
+  .nav-mark .name { font-size: 13px; font-weight: 500; letter-spacing: 0.04em; color: var(--bone); }
+  .nav-cta {
+    font-size: 10px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
+    padding: 8px 18px; border: 1px solid var(--line-strong); color: var(--bone);
+    text-decoration: none; transition: all 0.3s;
+  }
+  .nav-cta:hover { border-color: var(--silver); background: var(--silver); color: var(--ink); }
+  @media (max-width: 800px) { nav { padding: 12px 18px; } }
+
+  /* HERO */
+  .hero {
+    max-width: 1280px; margin: 0 auto;
+    padding: 130px 36px 70px; position: relative;
+  }
+  .hero::before {
+    content: ''; position: absolute;
+    top: 30%; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(139, 137, 125, 0.07) 0%, transparent 60%);
+    pointer-events: none; z-index: 0;
+  }
+  .breadcrumb {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    margin-bottom: 32px;
+    font-size: 11px; letter-spacing: 0.06em; color: var(--silver);
+    position: relative; z-index: 2;
+  }
+  .breadcrumb a { color: var(--silver); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 2px; transition: color 0.25s; }
+  .breadcrumb a:hover { color: var(--bone); }
+  .breadcrumb .sep { color: var(--silver); }
+  .breadcrumb .current { color: var(--bone); }
+
+  .hero-content { position: relative; z-index: 2; max-width: 880px; }
+  .hero-eyebrow {
+    display: flex; align-items: center; gap: 14px; margin-bottom: 24px;
+  }
+  .hero-eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--silver); }
+  .hero h1 {
+    font-family: 'Source Serif 4', serif;
+    font-size: clamp(34px, 4.5vw, 60px);
+    font-weight: 300; line-height: 1.05; letter-spacing: -0.015em;
+    color: var(--bone); margin-bottom: 26px;
+  }
+  .hero h1 em { font-style: italic; color: var(--silver-bright); font-weight: 300; }
+  .hero-lede {
+    font-size: 17px; line-height: 1.55; color: var(--bone-soft);
+    max-width: 680px; margin-bottom: 30px;
+  }
+  .hero-cta { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+  .btn {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase;
+    padding: 13px 26px; border: 1px solid var(--silver); color: var(--bone);
+    background: transparent; text-decoration: none; transition: all 0.3s;
+    cursor: pointer; display: inline-block; font-family: inherit;
+  }
+  .btn:hover { background: var(--silver); color: var(--ink); }
+  .btn-primary {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase;
+    padding: 13px 26px; border: 1px solid var(--silver); background: var(--silver);
+    color: var(--ink); text-decoration: none; transition: opacity 0.2s;
+    display: inline-block; font-family: inherit;
+  }
+  .btn-primary:hover { opacity: 0.85; }
+  .btn-link {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--bone-soft); text-decoration: none; border-bottom: 1px solid var(--line-strong);
+    padding-bottom: 4px; transition: all 0.25s;
+  }
+  .btn-link:hover { color: var(--bone); border-bottom-color: var(--silver); }
+
+  .hero-meta {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+    margin-top: 56px; border-top: 1px solid var(--line); padding-top: 24px;
+  }
+  .hero-meta-item { padding-right: 22px; }
+  .hero-meta-item .meta { display: block; margin-bottom: 6px; color: var(--silver); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; }
+  .hero-meta-item .val { font-size: 13px; color: var(--bone); font-weight: 400; }
+  @media (max-width: 800px) {
+    .hero { padding: 110px 18px 50px; }
+    .hero-meta { grid-template-columns: 1fr 1fr; gap: 20px; }
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 70px 36px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+  .section-header {
+    display: grid; grid-template-columns: 180px 1fr; gap: 56px;
+    margin-bottom: 44px; align-items: start;
+    border-top: 1px solid var(--line); padding-top: 32px;
+  }
+  .section-header .label { display: flex; flex-direction: column; gap: 8px; }
+  .section-header .label .num {
+    font-family: 'Source Serif 4', serif; font-style: italic;
+    font-size: 16px; color: var(--silver); font-weight: 300;
+  }
+  .section-header h2 {
+    font-family: 'Source Serif 4', serif;
+    font-size: clamp(24px, 3.2vw, 40px);
+    font-weight: 300; line-height: 1.1; letter-spacing: -0.01em;
+    color: var(--bone); max-width: 880px;
+  }
+  .section-header h2 em { font-style: italic; color: var(--silver-bright); font-weight: 300; }
+  @media (max-width: 800px) {
+    section { padding: 50px 18px; }
+    .section-header { grid-template-columns: 1fr; gap: 18px; padding-top: 24px; margin-bottom: 32px; }
+  }
+
+  /* LEADERSHIP / ATTRIBUTION CARDS */
+  .attribution-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+    border-top: 1px solid var(--line); border-left: 1px solid var(--line);
+  }
+  .attr-card {
+    padding: 32px 28px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    transition: background 0.4s;
+  }
+  .attr-card:hover { background: rgba(139, 137, 125, 0.03); }
+  .attr-card .role {
+    font-size: 9px; font-weight: 500; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--silver); margin-bottom: 14px;
+  }
+  .attr-card h3 {
+    font-family: 'Source Serif 4', serif; font-size: 20px;
+    font-weight: 400; color: var(--bone); margin-bottom: 12px; line-height: 1.3;
+  }
+  .attr-card p {
+    font-size: 13.5px; line-height: 1.65; color: var(--bone-soft);
+  }
+  @media (max-width: 800px) { .attribution-grid { grid-template-columns: 1fr; } }
+
+  /* PROSE */
+  .prose-grid {
+    display: grid; grid-template-columns: 1.4fr 1fr;
+    gap: 56px; align-items: start;
+  }
+  .prose p {
+    font-size: 15px; line-height: 1.7;
+    color: var(--bone-soft); margin-bottom: 20px;
+  }
+  .prose p.lead {
+    font-family: 'Source Serif 4', serif; font-style: italic;
+    font-size: 21px; line-height: 1.45; color: var(--bone);
+    border-left: 1px solid var(--silver); padding-left: 24px;
+    margin-bottom: 28px; font-weight: 300;
+  }
+  .aside-card {
+    border: 1px solid var(--line); padding: 30px;
+    background: rgba(139, 137, 125, 0.025);
+    position: sticky; top: 100px;
+  }
+  .aside-card h4 {
+    font-family: 'Source Serif 4', serif; font-size: 19px; font-weight: 300;
+    color: var(--bone); margin-bottom: 16px; line-height: 1.3;
+  }
+  .aside-card dl {
+    display: grid; grid-template-columns: 110px 1fr; gap: 12px 22px;
+    padding-top: 16px; border-top: 1px solid var(--line);
+  }
+  .aside-card dt {
+    font-size: 9px; font-weight: 500; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--silver); padding-top: 4px;
+  }
+  .aside-card dd { font-size: 13px; color: var(--bone); font-weight: 400; }
+  .aside-card .download-row {
+    margin-top: 22px; padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+  @media (max-width: 900px) {
+    .prose-grid { grid-template-columns: 1fr; gap: 36px; }
+    .aside-card { position: static; padding: 26px; }
+  }
+
+  /* SPECS GRID — 9 specifications from the deck */
+  .specs-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+    border-top: 1px solid var(--line); border-left: 1px solid var(--line);
+  }
+  .spec {
+    padding: 28px 24px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    transition: background 0.4s;
+  }
+  .spec:hover { background: rgba(139, 137, 125, 0.03); }
+  .spec .letter {
+    font-family: 'Source Serif 4', serif; font-style: italic;
+    font-size: 13px; color: var(--silver); margin-bottom: 12px;
+  }
+  .spec h4 {
+    font-family: 'Source Serif 4', serif; font-size: 17px;
+    font-weight: 400; color: var(--bone); margin-bottom: 10px; line-height: 1.3;
+  }
+  .spec p {
+    font-size: 13px; line-height: 1.6; color: var(--bone-soft);
+  }
+  @media (max-width: 900px) { .specs-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .specs-grid { grid-template-columns: 1fr; } }
+
+  /* IMPACT NUMBERS — Oxygen Park snapshot */
+  .impact-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+    border: 1px solid var(--line);
+    background: rgba(139, 137, 125, 0.025);
+  }
+  .impact-card {
+    padding: 32px 24px;
+    border-right: 1px solid var(--line);
+    text-align: center;
+  }
+  .impact-card:last-child { border-right: none; }
+  .impact-card .figure {
+    font-family: 'Source Serif 4', serif;
+    font-size: 32px; font-weight: 300; line-height: 1;
+    color: var(--bone); margin-bottom: 12px;
+  }
+  .impact-card .figure em { font-style: italic; color: var(--silver-bright); font-weight: 300; }
+  .impact-card .unit {
+    font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--silver); line-height: 1.5;
+  }
+  @media (max-width: 800px) {
+    .impact-grid { grid-template-columns: 1fr 1fr; }
+    .impact-card:nth-child(2) { border-right: none; }
+    .impact-card:nth-child(1), .impact-card:nth-child(2) { border-bottom: 1px solid var(--line); }
+  }
+
+  /* AWARDS / GLOBAL HONOURS */
+  .awards {
+    border: 1px solid var(--line); padding: 36px;
+    background: rgba(139, 137, 125, 0.025);
+  }
+  .awards .awards-eyebrow {
+    font-size: 10px; font-weight: 500; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--silver); margin-bottom: 18px;
+  }
+  .awards h4 {
+    font-family: 'Source Serif 4', serif; font-size: 22px; font-weight: 300;
+    color: var(--bone); margin-bottom: 22px; line-height: 1.3;
+  }
+  .awards ul {
+    list-style: none; display: grid;
+    grid-template-columns: repeat(2, 1fr); gap: 12px 28px;
+    padding-top: 18px; border-top: 1px solid var(--line);
+  }
+  .awards li {
+    font-size: 13px; color: var(--bone-soft); line-height: 1.5;
+    padding-left: 16px; position: relative;
+  }
+  .awards li::before { content: '—'; position: absolute; left: 0; color: var(--silver); }
+  @media (max-width: 700px) { .awards ul { grid-template-columns: 1fr; } }
+
+  /* COMMON GOALS — two-up */
+  .goals {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px;
+    background: var(--line); border: 1px solid var(--line);
+  }
+  .goal {
+    background: var(--ink); padding: 32px 30px;
+  }
+  .goal .goal-num {
+    font-family: 'Source Serif 4', serif; font-style: italic;
+    font-size: 14px; color: var(--silver); margin-bottom: 14px;
+  }
+  .goal h3 {
+    font-family: 'Source Serif 4', serif; font-size: 20px; font-weight: 400;
+    color: var(--bone); margin-bottom: 12px; line-height: 1.3;
+  }
+  .goal p { font-size: 14px; line-height: 1.65; color: var(--bone-soft); }
+  @media (max-width: 700px) { .goals { grid-template-columns: 1fr; } }
+
+  /* OXYGEN FORESTS — narrative band */
+  .forests-band {
+    background: var(--ink-soft); max-width: none;
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    padding: 80px 0;
+  }
+  .forests-band .inner {
+    max-width: 1280px; margin: 0 auto; padding: 0 36px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+  }
+  .forests-band .eyebrow { margin-bottom: 16px; }
+  .forests-band h3 {
+    font-family: 'Source Serif 4', serif;
+    font-size: clamp(26px, 3.2vw, 40px);
+    font-weight: 300; line-height: 1.1; color: var(--bone);
+    margin-bottom: 22px; letter-spacing: -0.01em;
+  }
+  .forests-band h3 em { font-style: italic; color: var(--silver-bright); font-weight: 300; }
+  .forests-band p { font-size: 15px; line-height: 1.65; color: var(--bone-soft); margin-bottom: 18px; }
+  .sdg-list {
+    list-style: none; display: grid;
+    grid-template-columns: repeat(2, 1fr); gap: 10px 22px;
+    margin-top: 20px; padding-top: 22px; border-top: 1px solid var(--line);
+  }
+  .sdg-list li {
+    font-size: 12px; color: var(--bone); line-height: 1.5;
+    padding-left: 12px; position: relative;
+  }
+  .sdg-list li::before { content: '·'; position: absolute; left: 0; color: var(--silver); }
+  .sdg-list li .num {
+    color: var(--silver-bright); margin-right: 6px; font-weight: 500;
+  }
+  @media (max-width: 800px) {
+    .forests-band .inner { grid-template-columns: 1fr; gap: 36px; padding: 0 18px; }
+  }
+
+  /* CTA STRIP */
+  .cta-strip {
+    background: var(--ink); padding: 80px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .cta-strip .inner {
+    max-width: 1280px; margin: 0 auto; padding: 0 36px;
+    display: grid; grid-template-columns: 1.4fr 1fr;
+    gap: 56px; align-items: center;
+  }
+  .cta-strip h3 {
+    font-family: 'Source Serif 4', serif;
+    font-size: clamp(26px, 3vw, 38px);
+    font-weight: 300; line-height: 1.1;
+    color: var(--bone); margin-bottom: 22px; letter-spacing: -0.01em;
+  }
+  .cta-strip h3 em { font-style: italic; color: var(--silver-bright); font-weight: 300; }
+  .cta-strip p { font-size: 15px; line-height: 1.6; color: var(--bone-soft); margin-bottom: 22px; }
+  .cta-strip .actions { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+  @media (max-width: 800px) {
+    .cta-strip .inner { grid-template-columns: 1fr; gap: 30px; padding: 0 18px; }
+  }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 32px 36px 24px;
+    max-width: 1280px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px;
+  }
+  footer p { font-size: 10px; letter-spacing: 0.14em; color: var(--silver); text-transform: uppercase; }
+  footer .name { font-size: 13px; font-weight: 500; color: var(--bone); }
+  @media (max-width: 700px) { footer { flex-direction: column; align-items: flex-start; padding: 28px 18px 20px; } }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.9s ease, transform 0.9s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-mark">
+    <img src="assets/logo-round-nav.png" alt="Corporate Dynamism" />
+    <span class="name">Corporate Dynamism</span>
+  </a>
+  <a href="oxygenate-enquiry.html" class="nav-cta">Enquire about a Meeting</a>
+</nav>
+
+<header class="hero">
+  <div class="breadcrumb">
+    <a href="index.html">Corporate Dynamism</a>
+    <span class="sep">/</span>
+    <span>Net Zero Committed</span>
+    <span class="sep">/</span>
+    <span class="current">Oxygenate Bamboo Initiative</span>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow"><span class="eyebrow">Climate Initiative · Supported by Corporate Dynamism</span></div>
+    <h1>"Bamboo is the next disruptive technology for <em>global warming."</em></h1>
+    <p class="hero-lede">A landmark climate initiative led by Dr.&nbsp;Arshi Ayub Mohamed and operated by Oxygenate Environmental Consultants (UAE). Tissue-cultured Bambusa Balcooa, planted at scale, builds Oxygen Parks and Oxygen Forests — anchoring decarbonisation, biodiversity, bio-energy and inclusive employment.</p>
+    <div class="hero-cta">
+      <a href="oxygenate-enquiry.html" class="btn-primary">Enquire about a Meeting</a>
+      <a href="assets/Oxygenate_Bamboo_2026.pdf" class="btn" target="_blank" rel="noopener" download>Download Brochure (PDF) ↓</a>
+      <a href="#programme" class="btn-link">Explore the programme →</a>
+    </div>
+
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="meta">Vision</span>
+        <span class="val">10M bamboo trees by 2030</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="meta">Capture</span>
+        <span class="val">600,000 t CO₂ by 2030</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="meta">Species</span>
+        <span class="val">Bambusa Balcooa</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="meta">Engagement</span>
+        <span class="val">By application</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- LEADERSHIP / ATTRIBUTION -->
+<section id="leadership">
+  <div class="section-header reveal">
+    <div class="label">
+      <span class="num">01.</span>
+      <span class="eyebrow">Leadership</span>
+    </div>
+    <h2>A philanthropic project of distinction, with an <em>operating company</em> behind it.</h2>
+  </div>
+
+  <div class="attribution-grid reveal">
+    <div class="attr-card">
+      <p class="role">Led By</p>
+      <h3>Dr. Arshi Ayub Mohamed</h3>
+      <p>The philanthropic project is led by Dr.&nbsp;Arshi Ayub Mohamed — the founder behind Oxygenate's vision for bamboo as a climate technology with civilisational reach.</p>
+    </div>
+    <div class="attr-card">
+      <p class="role">Operated By</p>
+      <h3>Oxygenate Environmental Consultants</h3>
+      <p>A UAE-registered company. The awarded operator behind the bamboo tissue-culture programme — recognised across UAE government, Forbes and the global climate community.</p>
+    </div>
+    <div class="attr-card">
+      <p class="role">Supported By</p>
+      <h3>Corporate Dynamism</h3>
+      <p>A British, UK-headquartered backer under our Net Zero commitment. Common goals: net zero ambition; trade and investment for inclusivity and employment.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMME OVERVIEW -->
+<section id="programme">
+  <div class="section-header reveal">
+    <div class="label">
+      <span class="num">02.</span>
+      <span class="eyebrow">Programme</span>
+    </div>
+    <h2>One futuristic initiative, <em>at scale.</em></h2>
+  </div>
+
+  <div class="prose-grid">
+    <div class="prose reveal">
+      <p class="lead">
+        Introducing the Bamboo Oxygen Park — symbol of sustainable and
+        economic growth. Fifty thousand bamboo trees, planted as a single
+        landmark climate initiative.
+      </p>
+      <p>
+        Oxygenate provisions tissue-cultured Bambusa Balcooa saplings as
+        AID — produced in a 100% solar-powered laboratory, sterile and
+        non-invasive. Nature's own multi-tasker: a fast-growing, regenerative
+        material that captures carbon, generates oxygen, restores land,
+        replaces plastic, and absorbs waste water.
+      </p>
+      <p>
+        A Bamboo Oxygen Park of 50,000 trees occupies 200,000 sqm, captures
+        22,000 tons of CO₂, generates 16,000 tons of O₂, processes a million
+        litres of waste water per day, and delivers 2,750 tons of productivity.
+        Over twenty years, a single park sequesters approximately
+        288,000&nbsp;tons of CO₂.
+      </p>
+      <p>
+        The Initiative's global mission is the planting of ten million bamboo
+        trees and the capture of 600,000 tons of CO₂ by 2030 — building
+        toward what Oxygenate calls "Bamboo: 21st-century steel."
+      </p>
+    </div>
+
+    <aside class="aside-card reveal">
+      <h4>At a glance.</h4>
+      <dl>
+        <dt>Led by</dt>
+        <dd>Dr. Arshi Ayub Mohamed</dd>
+        <dt>Operator</dt>
+        <dd>Oxygenate Environmental Consultants (UAE)</dd>
+        <dt>Supporter</dt>
+        <dd>Corporate Dynamism (UK)</dd>
+        <dt>Species</dt>
+        <dd>Bambusa Balcooa (tissue-cultured)</dd>
+        <dt>Vision</dt>
+        <dd>10M trees · 600,000 t CO₂ by 2030</dd>
+        <dt>Lab</dt>
+        <dd>100% solar-powered tissue culture</dd>
+        <dt>Engagement</dt>
+        <dd>By application</dd>
+      </dl>
+      <div class="download-row">
+        <a href="assets/Oxygenate_Bamboo_2026.pdf" class="btn-link" target="_blank" rel="noopener" download>Download brochure (PDF) ↓</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- IMPACT SNAPSHOT (Oxygen Park) -->
+<section id="impact">
+  <div class="section-header reveal">
+    <div class="label">
+      <span class="num">03.</span>
+      <span class="eyebrow">Oxygen Park · Snapshot</span>
+    </div>
+    <h2>50,000 trees. <em>One landmark output.</em></h2>
+  </div>
+
+  <div class="impact-grid reveal">
+    <div class="impact-card">
+      <div class="figure">22,000<em>t</em></div>
+      <div class="unit">CO₂ Capture<br>per Park</div>
+    </div>
+    <div class="impact-card">
+      <div class="figure">16,000<em>t</em></div>
+      <div class="unit">Oxygen<br>Generated</div>
+    </div>
+    <div class="impact-card">
+      <div class="figure">1M<em>L</em></div>
+      <div class="unit">Waste Water<br>per day</div>
+    </div>
+    <div class="impact-card">
+      <div class="figure">288,000<em>t</em></div>
+      <div class="unit">CO₂ over<br>20 years</div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIFICATIONS -->
+<section id="specifications">
+  <div class="section-header reveal">
+    <div class="label">
+      <span class="num">04.</span>
+      <span class="eyebrow">Specifications</span>
+    </div>
+    <h2>What Oxygenate bamboo <em>uniquely delivers.</em></h2>
+  </div>
+
+  <div class="specs-grid reveal">
+    <div class="spec">
+      <p class="letter">a.</p>
+      <h4>Fastest-growing tree</h4>
+      <p>Minimum 1.5 ft to 3 ft of growth per day. Full maturity in approximately two years.</p>
+    </div>
+    <div class="spec">
+      <p class="letter">b.</p>
+      <h4>10× CO₂ capture</h4>
+      <p>An Oxygenate bamboo tree captures ~450 kg of CO₂ and generates ~300 kg of oxygen per year. Mangroves capture 25–30 kg.</p>
+    </div>
+    <div class="spec">
+      <p class="letter">c.</p>
+      <h4>Regenerative</h4>
+      <p>Planted once in 100 years. Does not require replanting. Self-regenerating after harvest.</p>
+    </div>
+    <div class="spec">
+      <p class="letter">d.</p>
+      <h4>Temperature reduction</h4>
+      <p>Local-area temperature reduction of 5–7 °C through canopy and transpiration effects.</p>
+    </div>
+    <div class="spec">
+      <p class="letter">e.</p>
+      <h4>Energy crop</h4>
+      <p>Excellent feedstock for bio-ethanol, bio-coal, bio-oil, green electricity, pulp and paper — committed to a Net Zero target.</p>
+    </div>
+    <div class="spec">
+      <p class="letter">f.</p>
+      <h4>Bioremediation</h4>
+      <p>Thrives on waste, used, industrial and sewage water. Does not require clean water sources.</p>
+    </div>
+    <div class="spec">
+      <p class="letter">g.</p>
+      <h4>Stronger than steel</h4>
+      <p>Used in green construction and infrastructure — generating employment alongside decarbonisation.</p>
+    </div>
+    <div class="spec">
+      <p class="letter">h.</p>
+      <h4>100% biodegradable</h4>
+      <p>A complete biodegradable replacement for plastic across product, packaging and utility applications.</p>
+    </div>
+    <div class="spec">
+      <p class="letter">i.</p>
+      <h4>Pollution &amp; calamity reduction</h4>
+      <p>Reduces air, water, soil and noise pollution. Strong soil binding capacity mitigates impact of natural calamities.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COMMON GOALS -->
+<section id="goals">
+  <div class="section-header reveal">
+    <div class="label">
+      <span class="num">05.</span>
+      <span class="eyebrow">Common Goals</span>
+    </div>
+    <h2>Why Corporate Dynamism <em>supports the Initiative.</em></h2>
+  </div>
+
+  <div class="goals reveal">
+    <div class="goal">
+      <p class="goal-num">i.</p>
+      <h3>Net Zero Ambition</h3>
+      <p>A shared, formal commitment to net zero — embedded as governance rather than marketing. Oxygenate's bamboo capacity is one of the most credible material pathways available, and aligns with Corporate Dynamism's Net Zero focus area.</p>
+    </div>
+    <div class="goal">
+      <p class="goal-num">ii.</p>
+      <h3>Trade &amp; Investment for Inclusivity &amp; Employment</h3>
+      <p>A shared commitment to inclusive, employment-generating trade. Bamboo plantations are labour-intensive at the right end of the value chain — and unlock long-term, governance-grade jobs in regions that need them most.</p>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS / GLOBAL HONOURS -->
+<section id="awards">
+  <div class="section-header reveal">
+    <div class="label">
+      <span class="num">06.</span>
+      <span class="eyebrow">Global Honours</span>
+    </div>
+    <h2>Oxygenate UAE has been recognised across <em>government, industry and media.</em></h2>
+  </div>
+
+  <div class="awards reveal">
+    <p class="awards-eyebrow">Selected recognition · 2022 – Present</p>
+    <h4>Awarded and acknowledged by:</h4>
+    <ul>
+      <li>UAE Ministry of Presidential Affairs</li>
+      <li>UAE Ministry of Economy</li>
+      <li>UAE Cabinet Affairs · Prime Minister's Office</li>
+      <li>Forbes</li>
+      <li>Mohammed Bin Rashid Innovation Fund</li>
+      <li>Mohammed Bin Rashid Centre for Government Innovation</li>
+      <li>COP28 (UAE)</li>
+      <li>ADNOC</li>
+      <li>IRENA (International Renewable Energy Agency)</li>
+      <li>Dubai Future Foundation</li>
+    </ul>
+  </div>
+</section>
+
+<!-- OXYGEN FORESTS — narrative band -->
+<section class="forests-band">
+  <div class="inner">
+    <div class="forests-text reveal">
+      <span class="eyebrow">Mission · 2030</span>
+      <h3 style="margin-top: 14px;">Creating Oxygen Forests with <em>Oxygenate bamboo.</em></h3>
+      <p>
+        Beyond a single Park, the Initiative's global mission is the creation
+        of Oxygen Forests — large-scale bamboo plantations that anchor
+        regenerative agriculture, sustainable renewable energy, and inclusive
+        employment under one futuristic framework.
+      </p>
+      <p>
+        Six UN Sustainable Development Goals are advanced through a single
+        regenerative intervention: a futuristic alignment of climate, energy,
+        material innovation and human development.
+      </p>
+    </div>
+
+    <div class="reveal">
+      <span class="eyebrow">SDGs Advanced</span>
+      <ul class="sdg-list" style="margin-top: 20px;">
+        <li><span class="num">3</span> Good Health &amp; Well-being</li>
+        <li><span class="num">8</span> Decent Work &amp; Economic Growth</li>
+        <li><span class="num">9</span> Industry, Innovation &amp; Infrastructure</li>
+        <li><span class="num">13</span> Climate Action</li>
+        <li><span class="num">14</span> Life Below Water</li>
+        <li><span class="num">15</span> Life on Land</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CTA STRIP -->
+<section class="cta-strip">
+  <div class="inner">
+    <div>
+      <span class="eyebrow">Engagement</span>
+      <h3 style="margin-top: 14px;">Engagement is <em>by application.</em></h3>
+      <p>To explore co-investment, off-take, joint commercialisation or government partnership pathways, request a confidential briefing meeting. Download the brochure for a full overview of the programme.</p>
+    </div>
+    <div class="actions">
+      <a href="oxygenate-enquiry.html" class="btn-primary">Enquire about a Meeting</a>
+      <a href="assets/Oxygenate_Bamboo_2026.pdf" class="btn-link" target="_blank" rel="noopener" download>Download brochure (PDF) ↓</a>
+      <a href="contact.html" class="btn-link">General enquiry →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="name">Corporate Dynamism · Oxygenate Bamboo Initiative</span>
+  <p>Led by Dr. Arshi Ayub Mohamed · Operated by Oxygenate Environmental Consultants</p>
+  <p>© Corporate Dynamism</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

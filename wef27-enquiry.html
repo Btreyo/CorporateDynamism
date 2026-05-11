@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Davos Trade Envoy — Express Interest — Corporate Dynamism</title>
+  
+<!-- Favicons -->
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-180.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
+<link rel="icon" type="image/png" sizes="512x512" href="assets/favicon-512.png" />
+<link rel="shortcut icon" href="assets/favicon.ico" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Archivo:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --silver: #8b897d;
+      --silver-light: #b5b3a6;
+      --silver-dark: #9a978a;
+      --cream: #F7F4EE;
+      --ink: #0E0D0C;
+      --ink-soft: #2C2B28;
+      --ink-muted: #6B6860;
+      --ink-faint: #A8A6A0;
+      --border: rgba(139,137,125,0.25);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Archivo', sans-serif;
+      background: var(--ink);
+      color: var(--cream);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.4;
+    }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 3rem;
+      border-bottom: 0.5px solid rgba(139,137,125,0.15);
+      background: rgba(14,13,12,0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: var(--silver-light);
+      text-decoration: none;
+    }
+    .nav-back {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 8px 20px;
+      border: 0.5px solid var(--silver);
+      color: var(--silver);
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-back:hover { background: var(--silver); color: var(--ink); }
+    @media (max-width: 768px) { nav { padding: 1rem 1.5rem; } }
+
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 9rem 3rem 6rem;
+    }
+    @media (max-width: 768px) { .page { padding: 7rem 1.5rem 4rem; } }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 2.5rem;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--silver-dark);
+    }
+    .breadcrumb a { color: var(--silver); text-decoration: none; transition: color 0.2s; }
+    .breadcrumb a:hover { color: var(--silver-light); }
+    .breadcrumb .sep { color: rgba(139,137,125,0.4); }
+    .breadcrumb .current { color: var(--cream); }
+
+    .page-header {
+      margin-bottom: 4rem;
+      padding-bottom: 3rem;
+      border-bottom: 0.5px solid var(--border);
+    }
+    .page-eyebrow {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--silver);
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .page-eyebrow::before {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 0.5px;
+      background: var(--silver);
+    }
+    .page-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(40px, 6vw, 72px);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      color: var(--cream);
+      margin-bottom: 1.5rem;
+    }
+    .page-title em { font-style: italic; color: var(--silver-light); }
+    .page-lede {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(17px, 2vw, 22px);
+      font-style: italic;
+      font-weight: 300;
+      color: var(--ink-faint);
+      max-width: 680px;
+      line-height: 1.6;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    @media (max-width: 900px) { .form-grid { grid-template-columns: 1fr; gap: 3rem; } }
+
+    .form-aside h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 400;
+      color: var(--cream);
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+    .form-aside p {
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--ink-muted);
+      margin-bottom: 1.25rem;
+    }
+    .form-aside ul {
+      list-style: none;
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 0.5px solid var(--border);
+    }
+    .form-aside li {
+      font-size: 13px;
+      color: var(--ink-muted);
+      padding: 6px 0 6px 18px;
+      position: relative;
+      line-height: 1.5;
+    }
+    .form-aside li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 13px;
+      width: 5px;
+      height: 0.5px;
+      background: var(--silver-dark);
+    }
+    .form-aside .note {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 0.5px solid var(--border);
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      color: var(--silver);
+    }
+
+    form.enquiry {
+      border: 0.5px solid var(--border);
+      padding: 2.5rem;
+      background: rgba(139,137,125,0.025);
+    }
+    .field { margin-bottom: 1.5rem; }
+    .field label {
+      display: block;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--silver);
+      margin-bottom: 0.65rem;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 0.5px solid rgba(139,137,125,0.35);
+      padding: 9px 0;
+      color: var(--cream);
+      font-family: inherit;
+      font-size: 14px;
+      transition: border-color 0.3s;
+      border-radius: 0;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-bottom-color: var(--silver);
+    }
+    .field select {
+      background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238b897d' stroke-width='1' fill='none'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 4px center;
+      padding-right: 24px;
+      cursor: pointer;
+    }
+    .field select option { background: var(--ink); color: var(--cream); }
+    .field textarea { resize: vertical; min-height: 110px; line-height: 1.6; }
+    .field input::placeholder, .field textarea::placeholder { color: var(--silver-dark); opacity: 1; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    @media (max-width: 600px) { .field-row { grid-template-columns: 1fr; } }
+
+    .form-actions {
+      margin-top: 1.75rem;
+      padding-top: 1.5rem;
+      border-top: 0.5px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .form-actions .privacy {
+      font-size: 11px;
+      color: var(--ink-faint);
+      max-width: 280px;
+      line-height: 1.5;
+    }
+    .submit-btn {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 13px 30px;
+      background: var(--silver);
+      border: 0.5px solid var(--silver);
+      color: var(--ink);
+      cursor: pointer;
+      font-family: inherit;
+      transition: opacity 0.2s;
+    }
+    .submit-btn:hover { opacity: 0.85; }
+    .form-success {
+      display: none;
+      padding: 2rem;
+      border: 0.5px solid var(--silver);
+      background: rgba(139,137,125,0.06);
+      text-align: center;
+    }
+    .form-success.visible { display: block; }
+    .form-success h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 400;
+      color: var(--cream);
+      margin-bottom: 0.75rem;
+    }
+    .form-success p { font-size: 14px; color: var(--ink-muted); }
+
+    footer {
+      border-top: 0.5px solid rgba(139,137,125,0.15);
+      padding: 2rem 3rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    footer p { font-size: 11px; color: var(--ink-faint); letter-spacing: 0.06em; }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 14px;
+      color: var(--silver-dark);
+      letter-spacing: 0.1em;
+    }
+    @media (max-width: 768px) { footer { padding: 1.5rem; flex-direction: column; align-items: flex-start; } }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">Corporate Dynamism</a>
+    <a href="wef27-trade-envoy.html" class="nav-back">← Back to Programme</a>
+  </nav>
+
+  <div class="page">
+
+    <div class="breadcrumb">
+      <a href="index.html">Corporate Dynamism</a>
+      <span class="sep">/</span>
+      <a href="wef27-trade-envoy.html">Davos Trade Envoy Programme</a>
+      <span class="sep">/</span>
+      <span class="current">Express Interest</span>
+    </div>
+
+    <div class="page-header">
+      <p class="page-eyebrow">Express Interest</p>
+      <h1 class="page-title">Reserve your place at <em>the table</em></h1>
+      <p class="page-lede">Capacity is determined by the structure of the programme. Once places are committed, the cohort is closed. Early expressions of interest are strongly encouraged.</p>
+    </div>
+
+    <div class="form-grid">
+      <aside class="form-aside">
+        <h3>Confidential by design</h3>
+        <p>All expressions of interest are reviewed by the office of the directors. Information is treated in confidence and held in accordance with UK GDPR.</p>
+        <p>A response is provided within five working days, including next steps and the programme materials.</p>
+        <ul>
+          <li>Confidential review</li>
+          <li>Five working day response</li>
+          <li>By invitation</li>
+          <li>Scheduled international flights not included</li>
+        </ul>
+        <p class="note">Confidential — Not for Distribution</p>
+      </aside>
+
+      <form class="enquiry" id="enquiryForm" novalidate>
+        <div class="field-row">
+          <div class="field">
+            <label for="firstName">First Name</label>
+            <input type="text" id="firstName" name="firstName" required autocomplete="given-name" />
+          </div>
+          <div class="field">
+            <label for="lastName">Last Name</label>
+            <input type="text" id="lastName" name="lastName" required autocomplete="family-name" />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="org">Organisation</label>
+            <input type="text" id="org" name="org" required autocomplete="organization" />
+          </div>
+          <div class="field">
+            <label for="role">Role / Title</label>
+            <input type="text" id="role" name="role" autocomplete="organization-title" />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required autocomplete="email" />
+          </div>
+          <div class="field">
+            <label for="country">Country</label>
+            <input type="text" id="country" name="country" autocomplete="country-name" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="tier">Tier of Interest</label>
+          <select id="tier" name="tier" required>
+            <option value="" selected disabled>Select a tier</option>
+            <option value="envoy">Envoy</option>
+            <option value="senior">Senior Envoy</option>
+            <option value="principal">Principal</option>
+            <option value="undecided">Undecided — please advise</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="sector">Sector Focus</label>
+          <select id="sector" name="sector">
+            <option value="" selected disabled>Select a sector</option>
+            <option value="finance">Finance &amp; Capital Markets</option>
+            <option value="energy">Energy &amp; Climate</option>
+            <option value="technology">Technology</option>
+            <option value="healthcare">Healthcare &amp; Life Sciences</option>
+            <option value="infrastructure">Infrastructure</option>
+            <option value="geopolitics">Geopolitics &amp; Trade</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="message">Strategic Objectives</label>
+          <textarea id="message" name="message" required placeholder="Please outline the type of decision-makers you wish to reach and your objectives at the Annual Meeting."></textarea>
+        </div>
+
+        <div class="form-actions">
+          <p class="privacy">We use your details only to respond to this enquiry. Information is held in accordance with UK GDPR and is not shared with third parties.</p>
+          <button type="submit" class="submit-btn">Submit Enquiry</button>
+        </div>
+
+        <div style="position: absolute; left: -10000px;" aria-hidden="true">
+          <label>Do not fill: <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+        </div>
+      </form>
+
+      <div class="form-success" id="formSuccess">
+        <h4>Thank you — your expression of interest has been received.</h4>
+        <p>The office of the directors will respond within five working days.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <span class="footer-logo">Trade Envoy Programme</span>
+    <p>WEF Annual Meeting · Davos, Switzerland</p>
+    <p>Confidential — Not for Distribution</p>
+  </footer>
+
+  <script>
+    const form = document.getElementById('enquiryForm');
+    const success = document.getElementById('formSuccess');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const honeypot = form.querySelector('input[name="website"]');
+      if (honeypot && honeypot.value.trim() !== '') { form.reset(); return; }
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+
+      const data = Object.fromEntries(new FormData(form).entries());
+
+      // ── Submission handling ──
+      // Replace with your endpoint (Formspree, Web3Forms, Netlify, etc.)
+      // fetch('https://formspree.io/f/YOUR_ID', {
+      //   method: 'POST',
+      //   headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      //   body: JSON.stringify({ ...data, programme: 'WEF27-Davos' })
+      // }).then(...);
+
+      console.log('WEF27 enquiry submitted:', data);
+
+      form.style.display = 'none';
+      success.classList.add('visible');
+    });
+  </script>
+
+</body>
+</html>

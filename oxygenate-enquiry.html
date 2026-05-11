@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Oxygenate Bamboo Initiative — Request a Meeting — Corporate Dynamism</title>
+
+
+<!-- Favicons -->
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-180.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
+<link rel="icon" type="image/png" sizes="512x512" href="assets/favicon-512.png" />
+<link rel="shortcut icon" href="assets/favicon.ico" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Source+Serif+4:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --ink: #0a0a09;
+    --ink-soft: #131311;
+    --silver: #8b897d;
+    --silver-bright: #b5b3a6;
+    --silver-dim: #9a978a;
+    --bone: #e6e3da;
+    --bone-soft: #c8c5bb;
+    --line: rgba(139, 137, 125, 0.16);
+    --line-strong: rgba(139, 137, 125, 0.32);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--ink); color: var(--bone);
+    font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 400; font-size: 15px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  body::before {
+    content: ''; position: fixed; inset: 0; pointer-events: none;
+    z-index: 200; opacity: 0.04; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .eyebrow { font-size: 10px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--silver); }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    padding: 16px 36px; display: flex; justify-content: space-between; align-items: center;
+    backdrop-filter: blur(14px); background: rgba(10, 10, 9, 0.78);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-mark { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--bone); }
+  .nav-mark img { width: 28px; height: 28px; opacity: 1; }
+  .nav-mark .name { font-size: 13px; font-weight: 500; letter-spacing: 0.04em; color: var(--bone); }
+  .nav-back {
+    font-size: 10px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
+    padding: 8px 18px; border: 1px solid var(--line-strong); color: var(--bone);
+    text-decoration: none; transition: all 0.3s;
+  }
+  .nav-back:hover { border-color: var(--silver); background: var(--silver); color: var(--ink); }
+  @media (max-width: 800px) { nav { padding: 12px 18px; } }
+
+  .page { max-width: 1280px; margin: 0 auto; padding: 130px 36px 60px; }
+  @media (max-width: 800px) { .page { padding: 100px 18px 40px; } }
+
+  .breadcrumb {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    margin-bottom: 36px; font-size: 11px; letter-spacing: 0.06em; color: var(--silver-dim);
+  }
+  .breadcrumb a { color: var(--silver); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 2px; transition: color 0.25s; }
+  .breadcrumb a:hover { color: var(--bone); }
+  .breadcrumb .sep { color: var(--silver-dim); }
+  .breadcrumb .current { color: var(--bone); }
+
+  .page-header {
+    margin-bottom: 56px;
+    padding-bottom: 36px;
+    border-bottom: 1px solid var(--line);
+  }
+  .page-header .eyebrow-row { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+  .page-header .eyebrow-row::before { content: ''; width: 28px; height: 1px; background: var(--silver); }
+  .page-title {
+    font-family: 'Source Serif 4', serif;
+    font-size: clamp(34px, 4.5vw, 56px); font-weight: 300; line-height: 1.05;
+    color: var(--bone); margin-bottom: 22px; letter-spacing: -0.01em;
+  }
+  .page-title em { font-style: italic; color: var(--silver-bright); font-weight: 300; }
+  .page-lede {
+    font-size: 17px; line-height: 1.55; color: var(--bone-soft);
+    max-width: 720px;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 70px;
+    align-items: start;
+  }
+  @media (max-width: 900px) { .form-grid { grid-template-columns: 1fr; gap: 40px; } }
+
+  .form-aside h3 {
+    font-family: 'Source Serif 4', serif; font-size: 22px; font-weight: 400;
+    color: var(--bone); margin-bottom: 16px; line-height: 1.3;
+  }
+  .form-aside p { font-size: 14px; line-height: 1.65; color: var(--bone-soft); margin-bottom: 16px; }
+  .form-aside ul {
+    list-style: none; margin-top: 22px; padding-top: 22px; border-top: 1px solid var(--line);
+  }
+  .form-aside li {
+    font-size: 13px; color: var(--bone-soft);
+    padding: 6px 0 6px 18px; position: relative; line-height: 1.5;
+  }
+  .form-aside li::before { content: '—'; position: absolute; left: 0; color: var(--silver); }
+  .form-aside .note {
+    margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line);
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--silver);
+  }
+
+  form.enquiry {
+    border: 1px solid var(--line); padding: 36px;
+    background: rgba(139, 137, 125, 0.025);
+  }
+  .field { margin-bottom: 22px; }
+  .field label {
+    display: block; font-size: 10px; font-weight: 500; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--silver); margin-bottom: 9px;
+  }
+  .field input, .field select, .field textarea {
+    width: 100%; background: transparent; border: none;
+    border-bottom: 1px solid var(--line-strong);
+    padding: 9px 0; color: var(--bone); font-family: inherit; font-size: 14px;
+    transition: border-color 0.3s; border-radius: 0;
+    -webkit-appearance: none; appearance: none;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    outline: none; border-bottom-color: var(--silver);
+  }
+  .field select {
+    background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238b897d' stroke-width='1' fill='none'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 4px center;
+    padding-right: 24px; cursor: pointer;
+  }
+  .field select option { background: var(--ink); color: var(--bone); }
+  .field textarea { resize: vertical; min-height: 110px; line-height: 1.6; }
+  .field input::placeholder, .field textarea::placeholder { color: var(--silver-dim); opacity: 1; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  @media (max-width: 600px) { .field-row { grid-template-columns: 1fr; } }
+
+  .form-actions {
+    margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 14px;
+  }
+  .form-actions .privacy {
+    font-size: 11px; color: var(--silver-dim); max-width: 280px; line-height: 1.5;
+  }
+  .submit-btn {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase;
+    padding: 13px 28px; background: var(--silver); border: 1px solid var(--silver);
+    color: var(--ink); cursor: pointer; font-family: inherit; transition: all 0.3s;
+  }
+  .submit-btn:hover { background: var(--bone); border-color: var(--bone); }
+
+  .form-success {
+    display: none; padding: 28px; border: 1px solid var(--silver);
+    background: rgba(139, 137, 125, 0.06); text-align: center;
+  }
+  .form-success.visible { display: block; }
+  .form-success h4 {
+    font-family: 'Source Serif 4', serif; font-size: 22px; font-weight: 300;
+    color: var(--bone); margin-bottom: 10px;
+  }
+  .form-success p { font-size: 14px; color: var(--bone-soft); }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 32px 36px 24px;
+    max-width: 1280px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px;
+  }
+  footer p { font-size: 10px; letter-spacing: 0.14em; color: var(--silver-dim); text-transform: uppercase; }
+  footer .name { font-size: 13px; font-weight: 500; color: var(--bone); }
+  @media (max-width: 700px) { footer { flex-direction: column; align-items: flex-start; padding: 28px 18px 20px; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-mark">
+    <img src="assets/logo-round-nav.png" alt="Corporate Dynamism" />
+    <span class="name">Corporate Dynamism</span>
+  </a>
+  <a href="oxygenate-bamboo.html" class="nav-back">← Back to Programme</a>
+</nav>
+
+<div class="page">
+  <div class="breadcrumb">
+    <a href="index.html">Corporate Dynamism</a>
+    <span class="sep">/</span>
+    <a href="oxygenate-bamboo.html">Oxygenate Bamboo Initiative</a>
+    <span class="sep">/</span>
+    <span class="current">Request a Meeting</span>
+  </div>
+
+  <div class="page-header">
+    <div class="eyebrow-row"><span class="eyebrow">Climate Initiative · Request a Meeting</span></div>
+    <h1 class="page-title">Request a confidential briefing on the <em>Oxygenate Bamboo Initiative.</em></h1>
+    <p class="page-lede">Engagement is by application. We work with a small number of institutional partners — corporates, allocators and governments. Please outline your interest and we will arrange a briefing meeting with the programme directors.</p>
+  </div>
+
+  <div class="form-grid">
+    <aside class="form-aside">
+      <h3>Confidential briefings</h3>
+      <p>All meeting requests are reviewed by the office of the directors. Information is treated in confidence and held in accordance with UK GDPR.</p>
+      <p>You will receive a response within five working days, indicating availability and proposed format for an initial briefing.</p>
+      <ul>
+        <li>Co-investment partners</li>
+        <li>Off-take &amp; procurement partners</li>
+        <li>Joint commercialisation partners</li>
+        <li>Government &amp; policy engagement</li>
+      </ul>
+      <p class="note">By application · Confidential</p>
+    </aside>
+
+    <form class="enquiry" id="enquiryForm" novalidate>
+      <div class="field-row">
+        <div class="field">
+          <label for="firstName">First Name</label>
+          <input type="text" id="firstName" name="firstName" required autocomplete="given-name" />
+        </div>
+        <div class="field">
+          <label for="lastName">Last Name</label>
+          <input type="text" id="lastName" name="lastName" required autocomplete="family-name" />
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="org">Organisation</label>
+          <input type="text" id="org" name="org" required autocomplete="organization" />
+        </div>
+        <div class="field">
+          <label for="role">Role / Title</label>
+          <input type="text" id="role" name="role" autocomplete="organization-title" />
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required autocomplete="email" />
+        </div>
+        <div class="field">
+          <label for="country">Country</label>
+          <input type="text" id="country" name="country" autocomplete="country-name" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="orgType">Organisation Type</label>
+        <select id="orgType" name="orgType" required>
+          <option value="" selected disabled>Select type</option>
+          <option value="corporate">Corporate / Enterprise</option>
+          <option value="family-office">Family Office</option>
+          <option value="sovereign">Sovereign / Allocator</option>
+          <option value="institutional">Institutional Investor</option>
+          <option value="government">Government / Policy</option>
+          <option value="ngo">NGO / Foundation</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="model">Engagement Model of Interest</label>
+        <select id="model" name="model" required>
+          <option value="" selected disabled>Select a model</option>
+          <option value="co-investment">Institutional Co-Investment</option>
+          <option value="off-take">Off-take &amp; Procurement</option>
+          <option value="joint-commercialisation">Joint Commercialisation</option>
+          <option value="government">Government &amp; Policy Partnership</option>
+          <option value="exploratory">Exploratory — please advise</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="message">Strategic Context</label>
+        <textarea id="message" name="message" required placeholder="Please outline your interest in the Initiative, your climate or procurement objectives, and any timing considerations."></textarea>
+      </div>
+
+      <div class="form-actions">
+        <p class="privacy">We use your details only to respond to this enquiry. Information is held in accordance with UK GDPR and is not shared with third parties.</p>
+        <button type="submit" class="submit-btn">Submit Request</button>
+      </div>
+
+      <div style="position: absolute; left: -10000px;" aria-hidden="true">
+        <label>Do not fill: <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+      </div>
+    </form>
+
+    <div class="form-success" id="formSuccess">
+      <h4>Thank you — your meeting request has been received.</h4>
+      <p>The office of the directors will respond within five working days with proposed availability for an initial briefing.</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span class="name">Corporate Dynamism · Oxygenate Bamboo Initiative</span>
+  <p>Net Zero Committed</p>
+  <p>© Corporate Dynamism Ltd</p>
+</footer>
+
+<script>
+  const form = document.getElementById('enquiryForm');
+  const success = document.getElementById('formSuccess');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const honeypot = form.querySelector('input[name="website"]');
+    if (honeypot && honeypot.value.trim() !== '') { form.reset(); return; }
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    const data = Object.fromEntries(new FormData(form).entries());
+    // Replace with your endpoint (Formspree, Web3Forms, Netlify, etc.)
+    console.log('Oxygenate enquiry submitted:', data);
+    form.style.display = 'none';
+    success.classList.add('visible');
+  });
+</script>
+
+</body>
+</html>

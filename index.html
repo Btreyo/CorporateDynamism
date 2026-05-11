@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Corporate Dynamism — A British house</title>
+<meta name="description" content="Corporate Dynamism is a British house operating where design, manufacturing, climate and institutional engagement meet. Built for partners with multi-decade horizons." />
+
+<!-- Favicons -->
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-180.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
+<link rel="icon" type="image/png" sizes="512x512" href="assets/favicon-512.png" />
+<link rel="shortcut icon" href="assets/favicon.ico" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Source+Serif+4:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --ink: #0a0a09;
+    --ink-soft: #131311;
+    --silver: #8b897d;
+    --silver-bright: #b5b3a6;
+    --silver-dim: #9a978a;
+    --bone: #e6e3da;
+    --bone-soft: #c8c5bb;
+    --line: rgba(139, 137, 125, 0.16);
+    --line-strong: rgba(139, 137, 125, 0.32);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink);
+    color: var(--bone);
+    font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 200;
+    opacity: 0.04;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .eyebrow { font-size: 10px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--silver); }
+  .meta { font-size: 10px; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: var(--silver-dim); }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 50;
+    padding: 16px 36px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(14px);
+    background: rgba(10, 10, 9, 0.78);
+    border-bottom: 1px solid var(--line);
+    transition: padding 0.3s ease;
+  }
+  nav.scrolled { padding: 10px 36px; }
+  .nav-mark { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--bone); }
+  .nav-mark img { width: 28px; height: 28px; opacity: 1; }
+  .nav-mark .name { font-size: 13px; font-weight: 500; letter-spacing: 0.04em; color: var(--bone); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-size: 11px; font-weight: 400; letter-spacing: 0.06em;
+    color: var(--bone-soft); text-decoration: none;
+    padding: 4px 0; position: relative; transition: color 0.25s;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; left: 0; bottom: 0;
+    width: 0; height: 1px; background: var(--silver); transition: width 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--bone); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    font-size: 10px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
+    padding: 8px 18px; border: 1px solid var(--line-strong); color: var(--bone);
+    text-decoration: none; transition: all 0.3s;
+  }
+  .nav-cta:hover { border-color: var(--silver); background: var(--silver); color: var(--ink); }
+  @media (max-width: 900px) {
+    nav { padding: 12px 18px; }
+    .nav-links { display: none; }
+  }
+
+  /* HERO — shorter */
+  .hero {
+    min-height: 80vh;
+    padding: 140px 36px 70px;
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    position: relative;
+  }
+  .hero::before {
+    content: ''; position: absolute;
+    top: 30%; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(139, 137, 125, 0.06) 0%, transparent 60%);
+    pointer-events: none; z-index: 0;
+  }
+  .hero-content { max-width: 880px; position: relative; z-index: 2; }
+  .hero-eyebrow {
+    display: flex; align-items: center; gap: 14px; margin-bottom: 26px;
+    opacity: 0; animation: fadeUp 0.9s 0.1s forwards;
+  }
+  .hero-eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--silver); }
+  .hero h1 {
+    font-family: 'Source Serif 4', serif;
+    font-size: clamp(34px, 4.8vw, 64px);
+    font-weight: 300; line-height: 1.05; letter-spacing: -0.015em;
+    color: var(--bone); margin-bottom: 26px;
+    opacity: 0; animation: fadeUp 0.9s 0.25s forwards;
+  }
+  .hero h1 em { font-style: italic; color: var(--silver-bright); font-weight: 300; }
+  .hero-lede {
+    font-size: 16px; line-height: 1.55; color: var(--bone-soft);
+    max-width: 580px; margin-bottom: 32px; font-weight: 400;
+    opacity: 0; animation: fadeUp 0.9s 0.4s forwards;
+  }
+  .hero-cta {
+    display: flex; gap: 22px; align-items: center; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.9s 0.55s forwards;
+  }
+  .btn {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase;
+    padding: 13px 26px; border: 1px solid var(--silver); color: var(--bone);
+    background: transparent; text-decoration: none; transition: all 0.3s;
+    cursor: pointer; display: inline-block; font-family: inherit;
+  }
+  .btn:hover { background: var(--silver); color: var(--ink); }
+  .btn-link {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--bone-soft); text-decoration: none;
+    border-bottom: 1px solid var(--line-strong); padding-bottom: 4px; transition: all 0.25s;
+  }
+  .btn-link:hover { color: var(--bone); border-bottom-color: var(--silver); }
+
+  .hero-meta {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+    margin-top: 56px; border-top: 1px solid var(--line); padding-top: 24px;
+    opacity: 0; animation: fadeUp 0.9s 0.7s forwards;
+  }
+  .hero-meta-item { padding-right: 22px; }
+  .hero-meta-item .meta { display: block; margin-bottom: 6px; color: var(--silver); }
+  .hero-meta-item .val { font-size: 13px; color: var(--bone); font-weight: 400; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 800px) {
+    .hero { padding: 120px 18px 50px; min-height: auto; }
+    .hero-meta { grid-template-columns: 1fr 1fr; gap: 20px; }
+    .hero-meta-item { padding-right: 0; }
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 80px 36px;
+    max-width: 1280px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .section-header {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 56px;
+    margin-bottom: 50px;
+    align-items: start;
+    border-top: 1px solid var(--line);
+    padding-top: 32px;
+  }
+  .section-header .label { display: flex; flex-direction: column; gap: 8px; }
+  .section-header .label .num {
+    font-family: 'Source Serif 4', serif; font-style: italic;
+    font-size: 16px; color: var(--silver); font-weight: 300;
+  }
+  .section-header h2 {
+    font-family: 'Source Serif 4', serif;
+    font-size: clamp(24px, 3.2vw, 40px);
+    font-weight: 300; line-height: 1.1; letter-spacing: -0.01em;
+    color: var(--bone); max-width: 880px;
+  }
+  .section-header h2 em { font-style: italic; color: var(--silver-bright); font-weight: 300; }
+  @media (max-width: 800px) {
+    section { padding: 56px 18px; }
+    .section-header { grid-template-columns: 1fr; gap: 18px; padding-top: 24px; margin-bottom: 40px; }
+  }
+
+  /* POSITION — shortened */
+  .position-grid {
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; align-items: start;
+  }
+  .position-text p {
+    font-size: 15px; line-height: 1.65; color: var(--bone-soft); margin-bottom: 18px;
+  }
+  .position-text p.lead {
+    font-family: 'Source Serif 4', serif; font-style: italic;
+    font-size: 20px; line-height: 1.4; color: var(--bone);
+    border-left: 1px solid var(--silver); padding-left: 24px;
+    margin-bottom: 26px; font-weight: 300;
+  }
+  .position-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+    padding: 28px; border: 1px solid var(--line);
+    background: rgba(139, 137, 125, 0.025);
+  }
+  .position-stat .num {
+    font-family: 'Source Serif 4', serif; font-size: 32px; line-height: 1;
+    color: var(--bone); margin-bottom: 8px; font-weight: 300;
+  }
+  .position-stat .lbl {
+    font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--silver); line-height: 1.5;
+  }
+  @media (max-width: 800px) {
+    .position-grid { grid-template-columns: 1fr; gap: 32px; }
+  }
+
+  /* FOCUS AREAS — 5 cards, shortened */
+  .focus-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+    border-top: 1px solid var(--line); border-left: 1px solid var(--line);
+  }
+  .focus-card {
+    padding: 36px 28px 32px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    position: relative; transition: background 0.4s;
+    display: flex; flex-direction: column;
+  }
+  .focus-card:hover { background: rgba(139, 137, 125, 0.03); }
+  .focus-card .tag {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: 22px;
+  }
+  .focus-card .tag .num {
+    font-family: 'Source Serif 4', serif; font-size: 13px;
+    color: var(--silver); font-style: italic;
+  }
+  .focus-card .tag .pillar {
+    font-size: 9px; font-weight: 500; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--silver-dim);
+  }
+  .focus-card h3 {
+    font-family: 'Source Serif 4', serif; font-size: 22px;
+    font-weight: 300; line-height: 1.2; color: var(--bone);
+    margin-bottom: 14px; letter-spacing: -0.005em;
+  }
+  .focus-card p {
+    font-size: 13.5px; line-height: 1.6; color: var(--bone-soft);
+    margin-bottom: 18px;
+  }
+  .focus-card .card-link {
+    margin-top: auto; padding-top: 18px; border-top: 1px solid var(--line);
+  }
+  .focus-card .card-link a {
+    font-size: 10px; font-weight: 500; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--silver-bright);
+    text-decoration: none; transition: color 0.25s;
+  }
+  .focus-card .card-link a:hover { color: var(--bone); }
+  @media (max-width: 1000px) { .focus-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 700px) {
+    .focus-grid { grid-template-columns: 1fr; }
+    .focus-card { padding: 28px 22px; }
+  }
+
+  /* OXYGENATE — shorter, attribution */
+  .oxygenate {
+    background: var(--ink-soft); max-width: none;
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    padding: 90px 0;
+  }
+  .oxygenate .inner {
+    max-width: 1280px; margin: 0 auto; padding: 0 36px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+  }
+  .oxygenate .inner-single {
+    max-width: 820px; margin: 0 auto; padding: 0 36px;
+  }
+  @media (max-width: 800px) {
+    .oxygenate .inner-single { padding: 0 18px; }
+  }
+  .oxygenate-text .eyebrow { margin-bottom: 18px; }
+  .oxygenate-text h3 {
+    font-family: 'Source Serif 4', serif;
+    font-size: clamp(26px, 3.2vw, 40px);
+    font-weight: 300; line-height: 1.1; color: var(--bone);
+    margin-bottom: 22px; letter-spacing: -0.01em;
+  }
+  .oxygenate-text h3 em { font-style: italic; color: var(--silver-bright); font-weight: 300; }
+  .oxygenate-text p {
+    font-size: 14.5px; line-height: 1.65; color: var(--bone-soft); margin-bottom: 16px;
+  }
+  .oxygenate-text .attribution {
+    margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line);
+    font-size: 12px; line-height: 1.6; color: var(--silver-bright);
+  }
+  .oxygenate-cta {
+    display: flex; gap: 18px; flex-wrap: wrap; align-items: center; margin-top: 26px;
+  }
+  .oxygenate-meta {
+    border: 1px solid var(--line); padding: 30px;
+    background: rgba(10, 10, 9, 0.4);
+  }
+  .oxygenate-meta h4 {
+    font-family: 'Source Serif 4', serif; font-size: 19px; font-weight: 300;
+    color: var(--bone); margin-bottom: 18px; line-height: 1.3;
+  }
+  .oxygenate-meta dl {
+    display: grid; grid-template-columns: 110px 1fr; gap: 12px 22px;
+    padding-top: 16px; border-top: 1px solid var(--line);
+  }
+  .oxygenate-meta dt {
+    font-size: 9px; font-weight: 500; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--silver); padding-top: 4px;
+  }
+  .oxygenate-meta dd { font-size: 13px; color: var(--bone); font-weight: 400; }
+  @media (max-width: 900px) {
+    .oxygenate .inner { grid-template-columns: 1fr; gap: 40px; padding: 0 18px; }
+  }
+
+  /* DAVOS / TRADE ENGAGEMENT */
+  .engagement {
+    max-width: none; border-bottom: 1px solid var(--line);
+  }
+  .engagement .inner {
+    max-width: 1280px; margin: 0 auto; padding: 80px 36px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+  }
+  .engagement-text .eyebrow { margin-bottom: 18px; }
+  .engagement-text h3 {
+    font-family: 'Source Serif 4', serif;
+    font-size: clamp(24px, 3vw, 36px); font-weight: 300; line-height: 1.1;
+    color: var(--bone); margin-bottom: 20px; letter-spacing: -0.01em;
+  }
+  .engagement-text h3 em { font-style: italic; color: var(--silver-bright); font-weight: 300; }
+  .engagement-text p {
+    font-size: 14.5px; line-height: 1.6; color: var(--bone-soft); margin-bottom: 18px;
+  }
+  .engagement-meta {
+    border: 1px solid var(--line); padding: 30px;
+    background: rgba(139, 137, 125, 0.025);
+  }
+  .engagement-meta .stamp .meta { color: var(--silver); margin-bottom: 8px; }
+  .engagement-meta .stamp h4 {
+    font-family: 'Source Serif 4', serif; font-size: 20px; font-weight: 300;
+    color: var(--bone); margin-bottom: 22px; line-height: 1.2;
+  }
+  .engagement-meta dl {
+    display: grid; grid-template-columns: 100px 1fr; gap: 12px 22px;
+    padding-top: 16px; border-top: 1px solid var(--line);
+  }
+  .engagement-meta dt {
+    font-size: 9px; font-weight: 500; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--silver); padding-top: 4px;
+  }
+  .engagement-meta dd { font-size: 13px; color: var(--bone); font-weight: 400; }
+  .engagement-meta .cta-row {
+    margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line);
+  }
+  @media (max-width: 900px) {
+    .engagement .inner { grid-template-columns: 1fr; gap: 40px; padding: 60px 18px; }
+  }
+
+  /* BRAND HOUSE — wordmark only, no medallion */
+  .brandhouse-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+  }
+  .brandhouse-mark {
+    border: 1px solid var(--line); padding: 56px 36px;
+    background: rgba(139, 137, 125, 0.025); text-align: center;
+  }
+  .brandhouse-mark .wordmark {
+    font-family: 'Source Serif 4', serif;
+    font-size: clamp(30px, 4.5vw, 52px);
+    font-weight: 300; color: var(--bone);
+    letter-spacing: 0.04em; line-height: 1; margin-bottom: 14px;
+  }
+  .brandhouse-mark .wordmark em {
+    font-style: italic; color: var(--silver-bright); font-weight: 300;
+  }
+  .brandhouse-mark .tagline {
+    font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--silver);
+  }
+  .brandhouse-mark .divider {
+    width: 40px; height: 1px; background: var(--silver); margin: 22px auto;
+  }
+  .brandhouse-mark .description {
+    font-size: 12px; color: var(--bone-soft); line-height: 1.7;
+    max-width: 260px; margin: 0 auto;
+  }
+  .brandhouse-text .eyebrow { margin-bottom: 18px; }
+  .brandhouse-text h3 {
+    font-family: 'Source Serif 4', serif;
+    font-size: clamp(26px, 3.2vw, 40px);
+    font-weight: 300; line-height: 1.05; color: var(--bone);
+    margin-bottom: 20px; letter-spacing: -0.01em;
+  }
+  .brandhouse-text h3 em { font-style: italic; color: var(--silver-bright); font-weight: 300; }
+  .brandhouse-text p {
+    font-size: 14.5px; line-height: 1.6; color: var(--bone-soft); margin-bottom: 18px;
+  }
+  .brandhouse-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;
+    margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line);
+  }
+  .brandhouse-stat .num {
+    font-family: 'Source Serif 4', serif; font-size: 26px;
+    color: var(--bone); line-height: 1; margin-bottom: 8px; font-weight: 300;
+  }
+  .brandhouse-stat .lbl {
+    font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--silver); line-height: 1.5;
+  }
+  @media (max-width: 900px) {
+    .brandhouse-grid { grid-template-columns: 1fr; gap: 40px; }
+  }
+
+  /* GOVERNANCE */
+  .governance {
+    background: var(--ink-soft); max-width: none;
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    padding: 54px 0;
+  }
+  .governance .inner {
+    max-width: 1280px; margin: 0 auto; padding: 0 36px;
+    display: grid; grid-template-columns: 260px 1fr; gap: 56px; align-items: center;
+  }
+  .governance .label {
+    font-family: 'Source Serif 4', serif; font-style: italic;
+    font-size: 19px; color: var(--silver-bright); line-height: 1.3; font-weight: 300;
+  }
+  .governance ul {
+    list-style: none; display: grid;
+    grid-template-columns: repeat(3, 1fr); gap: 24px 22px;
+  }
+  .governance li {
+    font-size: 13px; color: var(--bone); line-height: 1.4;
+    padding-left: 14px; border-left: 1px solid var(--line-strong);
+  }
+  .governance li .meta { display: block; margin-bottom: 4px; color: var(--silver); }
+  @media (max-width: 800px) {
+    .governance .inner { grid-template-columns: 1fr; gap: 24px; padding: 0 18px; }
+    .governance ul { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* CONTACT CTA */
+  .contact-cta {
+    max-width: 1280px; margin: 0 auto;
+    padding: 90px 36px 60px; text-align: center;
+  }
+  .contact-cta h2 {
+    font-family: 'Source Serif 4', serif;
+    font-size: clamp(28px, 4vw, 48px);
+    line-height: 1.05; color: var(--bone); margin-bottom: 18px;
+    font-weight: 300; letter-spacing: -0.01em;
+  }
+  .contact-cta h2 em { font-style: italic; color: var(--silver-bright); font-weight: 300; }
+  .contact-cta p {
+    font-size: 15px; line-height: 1.6; color: var(--bone-soft);
+    max-width: 560px; margin: 0 auto 32px;
+  }
+  .contact-cta .btn-primary {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase;
+    padding: 14px 32px; background: var(--silver); border: 1px solid var(--silver);
+    color: var(--ink); text-decoration: none; transition: opacity 0.2s; display: inline-block;
+  }
+  .contact-cta .btn-primary:hover { opacity: 0.85; }
+  .contact-cta .note {
+    margin-top: 26px; font-size: 11px; color: var(--silver);
+    letter-spacing: 0.14em; text-transform: uppercase;
+  }
+  @media (max-width: 800px) { .contact-cta { padding: 60px 18px 40px; } }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 44px 36px 28px;
+    max-width: 1280px; margin: 0 auto;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 36px;
+  }
+  .footer-mark { display: flex; flex-direction: column; gap: 12px; }
+  .footer-mark .name {
+    font-size: 14px; font-weight: 500; letter-spacing: 0.04em; color: var(--bone);
+  }
+  .footer-mark p {
+    font-size: 12px; color: var(--silver-bright); max-width: 320px; line-height: 1.6;
+  }
+  footer h4 {
+    font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--silver); margin-bottom: 14px; font-weight: 500;
+  }
+  footer ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  footer ul a {
+    font-size: 13px; color: var(--bone-soft); text-decoration: none; transition: color 0.25s;
+  }
+  footer ul a:hover { color: var(--bone); }
+  .colophon {
+    margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--line);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .colophon p {
+    font-size: 11px; letter-spacing: 0.04em; color: var(--silver-bright);
+  }
+  @media (max-width: 800px) {
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    footer { padding: 36px 18px 24px; }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#top" class="nav-mark">
+    <img src="assets/logo-round-nav.png" alt="Corporate Dynamism" />
+    <span class="name">Corporate Dynamism</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#position">Position</a></li>
+    <li><a href="#focus">Focus Areas</a></li>
+    <li><a href="#oxygenate">Oxygenate</a></li>
+    <li><a href="#engagement">Davos</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Make an Enquiry</a>
+</nav>
+
+<!-- HERO — refreshed -->
+<header class="hero" id="top">
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span class="eyebrow">A British house · London</span>
+    </div>
+    <h1>
+      Built for partners with<br>
+      <em>multi-decade horizons.</em>
+    </h1>
+    <p class="hero-lede">
+      Corporate Dynamism is a British house operating where design,
+      manufacturing, climate and institutional engagement meet. We work
+      with a small number of partners on the things that compound over
+      decades — quietly, deliberately, and only by introduction.
+    </p>
+    <div class="hero-cta">
+      <a href="#focus" class="btn">Our Focus Areas</a>
+      <a href="contact.html" class="btn-link">Make an enquiry →</a>
+    </div>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="meta">Headquarters</span>
+        <span class="val">London, United Kingdom</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="meta">Engagement</span>
+        <span class="val">Enterprise &amp; Institutional</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="meta">Reach</span>
+        <span class="val">Globally Deployed</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- POSITION — shortened -->
+<section id="position">
+  <div class="section-header reveal">
+    <div class="label">
+      <span class="num">01.</span>
+      <span class="eyebrow">Position</span>
+    </div>
+    <h2>Corporate Dynamism builds enterprise infrastructure across <em>five disciplines.</em></h2>
+  </div>
+
+  <div class="position-grid">
+    <div class="position-text reveal">
+      <p class="lead">
+        We do not advertise. We are introduced. Our practice is structured
+        for partners with multi-decade horizons.
+      </p>
+      <p>
+        A tightly held portfolio of brands, manufacturing capability and
+        partnership programmes — built on five focus areas, sharing one
+        operating discipline.
+      </p>
+      <p>
+        Each focus area is a discrete capability. Together they share the
+        British craft standards established through our flagship brand,
+        Bobbi&nbsp;|&nbsp;London™.
+      </p>
+    </div>
+    <div class="position-stats reveal">
+      <div class="position-stat">
+        <div class="num">05</div>
+        <div class="lbl">Operational<br>focus areas</div>
+      </div>
+      <div class="position-stat">
+        <div class="num">UK</div>
+        <div class="lbl">Designed,<br>developed, made</div>
+      </div>
+      <div class="position-stat">
+        <div class="num">B2B</div>
+        <div class="lbl">Enterprise &amp;<br>institutional only</div>
+      </div>
+      <div class="position-stat">
+        <div class="num">10y+</div>
+        <div class="lbl">Minimum<br>engagement horizon</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOCUS AREAS — shorter cards, each pointing to a destination -->
+<section id="focus">
+  <div class="section-header reveal">
+    <div class="label">
+      <span class="num">02.</span>
+      <span class="eyebrow">Focus Areas</span>
+    </div>
+    <h2>Five operational capabilities, <em>one operating standard.</em></h2>
+  </div>
+
+  <div class="focus-grid reveal">
+
+    <div class="focus-card">
+      <div class="tag">
+        <span class="num">i.</span>
+        <span class="pillar">Primary Focus</span>
+      </div>
+      <h3>Design &amp; Premium Manufacturing</h3>
+      <p>End-to-end product design and manufacturing capability — the engine behind Bobbi&nbsp;|&nbsp;London™, available to selected partner brands.</p>
+      <div class="card-link"><a href="contact.html">Discuss a partnership →</a></div>
+    </div>
+
+    <div class="focus-card">
+      <div class="tag">
+        <span class="num">ii.</span>
+        <span class="pillar">Bobbi | London™</span>
+      </div>
+      <h3>Enterprise B2B Gifting</h3>
+      <p>Bespoke corporate gifting for enterprise procurement, ESG programmes and large-scale event gifting.</p>
+      <div class="card-link"><a href="https://bobbildn.com" target="_blank" rel="noopener">Visit bobbildn.com →</a></div>
+    </div>
+
+    <div class="focus-card">
+      <div class="tag">
+        <span class="num">iii.</span>
+        <span class="pillar">Long-Term Partnerships</span>
+      </div>
+      <h3>Partnerships &amp; Infrastructure</h3>
+      <p>Governance-aligned partnerships across infrastructure, commercialisation, and impact — including the Women in STEM Impact Programme.</p>
+      <div class="card-link"><a href="contact.html">Open a conversation →</a></div>
+    </div>
+
+    <div class="focus-card">
+      <div class="tag">
+        <span class="num">iv.</span>
+        <span class="pillar">Davos</span>
+      </div>
+      <h3>Global Engagement &amp; Trade</h3>
+      <p>Institutional trade engagement — including the Davos Trade Envoy Programme, our flagship global engagement initiative.</p>
+      <div class="card-link"><a href="wef27-trade-envoy.html">View the Davos programme →</a></div>
+    </div>
+
+    <div class="focus-card">
+      <div class="tag">
+        <span class="num">v.</span>
+        <span class="pillar">Net Zero</span>
+      </div>
+      <h3>Net Zero Committed</h3>
+      <p>A formal commitment to net zero, embedded through climate-aligned supply chain selection and support of the Oxygenate Bamboo Initiative.</p>
+      <div class="card-link"><a href="#oxygenate">Oxygenate Bamboo Initiative →</a></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- OXYGENATE — single-column, no glance card -->
+<section class="oxygenate" id="oxygenate">
+  <div class="inner-single">
+    <div class="oxygenate-text reveal">
+      <span class="eyebrow">Oxygenate Bamboo Initiative</span>
+      <h3 style="margin-top: 14px;">The Oxygenate <em>Bamboo Initiative.</em></h3>
+      <p>
+        A landmark climate initiative converting bamboo into a disruptive
+        technology for global warming. The philanthropic project is led by
+        Dr.&nbsp;Arshi Ayub Mohamed; the awarded company behind the UAE
+        programme is Oxygenate Environmental Consultants.
+      </p>
+      <p>
+        Through tissue-cultured Bambusa Balcooa, Oxygenate creates Oxygen
+        Parks and Oxygen Forests — anchoring decarbonisation, biodiversity,
+        bio-energy and inclusive employment under a single regenerative
+        framework.
+      </p>
+      <div class="oxygenate-cta">
+        <a href="oxygenate-bamboo.html" class="btn">Learn More</a>
+        <a href="assets/Oxygenate_Bamboo_2026.pdf" class="btn-link" target="_blank" rel="noopener" download>Download brochure (PDF) ↓</a>
+      </div>
+      <p class="attribution">
+        Corporate Dynamism is a backer of the Initiative under our Net Zero
+        commitment. Common goals: Net Zero ambition; trade and investment
+        for inclusivity and employment.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- DAVOS / TRADE ENGAGEMENT — shortened -->
+<section class="engagement" id="engagement">
+  <div class="inner">
+    <div class="engagement-text reveal">
+      <span class="eyebrow">Featured Programme</span>
+      <h3 style="margin-top: 14px;">Davos<br><em>Trade Envoy Programme.</em></h3>
+      <p>
+        A closed, by-invitation series of private lunches and dinners convened
+        inside the Davos security perimeter — across the days of the World
+        Economic Forum's Annual Meeting.
+      </p>
+      <p>
+        Three participation tiers — Envoy, Senior Envoy, Principal — with full
+        access, accommodation and forum logistics arranged on behalf of each
+        participant.
+      </p>
+      <a href="wef27-trade-envoy.html" class="btn" style="margin-top: 10px;">View Programme Details</a>
+    </div>
+
+    <div class="engagement-meta reveal">
+      <div class="stamp">
+        <span class="meta">Annual Meeting</span>
+        <h4>Davos, Switzerland</h4>
+      </div>
+      <dl>
+        <dt>Format</dt>
+        <dd>Private lunches &amp; dinners</dd>
+        <dt>Tiers</dt>
+        <dd>Envoy · Senior Envoy · Principal</dd>
+        <dt>Capacity</dt>
+        <dd>Strictly limited</dd>
+        <dt>Engagement</dt>
+        <dd>By invitation only</dd>
+      </dl>
+      <div class="cta-row">
+        <a href="wef27-trade-envoy.html" class="btn-link">Programme details →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GOVERNANCE STRIP -->
+<section class="governance">
+  <div class="inner">
+    <div class="label">
+      Programmes &amp;<br>institutional<br><em>partnerships.</em>
+    </div>
+    <ul>
+      <li>
+        <span class="meta">Climate</span>
+        Oxygenate Bamboo Initiative
+      </li>
+      <li>
+        <span class="meta">STEM</span>
+        Women in STEM Impact Programme
+      </li>
+      <li>
+        <span class="meta">Trade</span>
+        Davos Trade Envoy Programme
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- CONTACT CTA -->
+<div class="contact-cta">
+  <h2>Open a confidential <em>conversation.</em></h2>
+  <p>
+    For partnership proposals, manufacturing enquiries, B2B gifting commissions,
+    Oxygenate Bamboo Initiative meetings, and Davos Trade Envoy participation.
+  </p>
+  <a href="contact.html" class="btn-primary">Make an Enquiry</a>
+  <div class="note">By introduction · Confidential · Five working day response</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-mark">
+      <span class="name">Corporate Dynamism</span>
+      <p>A British, UK-headquartered company. Parent to Bobbi&nbsp;|&nbsp;London™ and a curated portfolio of manufacturing, partnership and trade engagement programmes.</p>
+    </div>
+    <div>
+      <h4>Practice</h4>
+      <ul>
+        <li><a href="#position">Position</a></li>
+        <li><a href="#focus">Focus Areas</a></li>
+        <li><a href="#oxygenate">Oxygenate Bamboo</a></li>
+        <li><a href="#engagement">Davos</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Programmes</h4>
+      <ul>
+        <li><a href="https://bobbildn.com" target="_blank" rel="noopener">Bobbi | London™</a></li>
+        <li><a href="wef27-trade-envoy.html">Davos Programme</a></li>
+        <li><a href="oxygenate-bamboo.html">Oxygenate Bamboo</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Office</h4>
+      <ul>
+        <li><a href="contact.html">Make an Enquiry</a></li>
+        <li><a href="contact.html">Investor Relations</a></li>
+        <li><a href="contact.html">Press</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="colophon">
+    <p>© Corporate Dynamism 2026 · London, United Kingdom</p>
+    <p>All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 30) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
